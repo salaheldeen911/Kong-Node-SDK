@@ -1,0 +1,55 @@
+import { PDFKongConfig, PDFKongClientInterface } from './types';
+import { PDFKongFake } from './testing/PDFKongFake';
+export declare class PDFKongClientBuilder implements PDFKongClientInterface {
+    private config;
+    private payload;
+    private filePath;
+    private files;
+    private rawFiles;
+    private isRaw;
+    private retryTimes;
+    private retrySleep;
+    private httpOptions;
+    constructor(config: PDFKongConfig);
+    retry(times: number, sleepMilliseconds?: number): this;
+    withOptions(options: Record<string, any>): this;
+    url(url: string): this;
+    html(html: string): this;
+    office(filePath: string): this;
+    merge(filePaths: string[]): this;
+    watermark(filePath: string): this;
+    protect(filePath: string): this;
+    raw(payload: Record<string, any>, files?: Record<string, string | string[]>): this;
+    schema(): Promise<Record<string, any>>;
+    markdown(markdown: string): this;
+    margins(top?: string, right?: string, bottom?: string, left?: string): this;
+    customSize(width: string, height: string): this;
+    httpAuth(username: string, password: string): this;
+    location(lat: number, lng: number, accuracy?: number): this;
+    withTextWatermark(text: string, fontSize?: number, color?: string, opacity?: number): this;
+    withImageWatermark(url: string, width?: string | null, height?: string | null, opacity?: number): this;
+    deliverToS3(config?: Record<string, any>): this;
+    deliverToGoogleStorage(config?: Record<string, any>): this;
+    returnAsBase64(): this;
+    deliverToWebhook(endpoint?: string): this;
+    with(key: string, value: any): this;
+    save(pathStr: string): Promise<boolean>;
+    toBuffer(): Promise<Buffer>;
+    send(): Promise<Record<string, any>>;
+    usage(): Promise<Record<string, any>>;
+    list(page?: number, perPage?: number): Promise<Record<string, any>>;
+    remove(taskId: string): Promise<Record<string, any>>;
+    batchStatus(batchId: string): Promise<Record<string, any>>;
+    batchDownload(batchId: string, savePath: string): Promise<boolean>;
+    async(enable?: boolean): this;
+    private preValidate;
+    private buildHeaders;
+    private executeConversionRequest;
+}
+export declare function createClient(config: PDFKongConfig): PDFKongClientInterface;
+export declare class PDFKongStatic {
+    private static fakeInstance;
+    static fake(): PDFKongFake;
+    static getClient(config: PDFKongConfig): PDFKongClientInterface;
+}
+export declare const PDFKong: (config: PDFKongConfig) => PDFKongClientInterface;

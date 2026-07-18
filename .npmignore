@@ -1,0 +1,9 @@
+src/
+tests/
+tsconfig.json
+tsconfig.cjs.json
+tsconfig.esm.json
+jest.config.ts
+scripts/
+.gitignore
+.github/
