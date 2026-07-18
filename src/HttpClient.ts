@@ -40,7 +40,11 @@ export class HttpClient {
         return await this.sendRequest(method, targetUrl, payload, headers, httpOptions);
       } catch (error) {
         const isNetworkOrTimeout = error instanceof Error && 
-          (error.message.includes('timeout') || error.message.includes('ENOTFOUND') || error.message.includes('ECONNREFUSED') || error.message.includes('status code'));
+          (error.message.includes('timeout') || 
+           error.message.includes('ENOTFOUND') || 
+           error.message.includes('ECONNREFUSED') || 
+           error.message.includes('status code') ||
+           error.message.includes('PDFKong API Error'));
 
         if (attempts <= retryTimes && isNetworkOrTimeout) {
           if (retrySleepMs > 0) {

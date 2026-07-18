@@ -344,7 +344,14 @@ export function createClient(config: PDFKongConfig): PDFKongClientInterface {
       if (prop in target) {
         const val = Reflect.get(target, prop, receiver);
         if (typeof val === 'function') {
-          return val.bind(target);
+          return (...args: any[]) => {
+            const result = val.apply(target, args);
+            // If the method returns the builder instance, return the proxy instead
+            if (result === target) {
+              return receiver;
+            }
+            return result;
+          };
         }
         return val;
       }
