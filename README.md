@@ -76,6 +76,15 @@ await client.markdown('# Title \n\n This is a **markdown** text.')
   .save('public/markdown.pdf');
 ```
 
+### 5. Convert Image to PDF
+```javascript
+const { PDFKong } = require('pdfkong');
+const client = PDFKong({ apiKey: 'your-api-key' });
+
+await client.image('images/photo.jpg')
+  .save('public/photo.pdf');
+```
+
 ---
 
 ## 🎨 Formatting and Customization
