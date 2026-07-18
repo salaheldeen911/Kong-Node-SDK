@@ -23,6 +23,12 @@ export class PDFKongFake implements PDFKongClientInterface {
     return this;
   }
 
+  public image(filePath: string): this {
+    this.currentPayload.mode = 'image';
+    this.currentPayload.file = filePath;
+    return this;
+  }
+
   public merge(filePaths: string[]): this {
     this.currentPayload.mode = 'merge';
     this.currentPayload.files = filePaths;

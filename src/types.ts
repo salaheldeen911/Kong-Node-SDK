@@ -26,6 +26,7 @@ export interface PDFKongClientInterface {
   url(url: string): this;
   html(html: string): this;
   office(filePath: string): this;
+  image(filePath: string): this;
   markdown(markdown: string): this;
   merge(filePaths: string[]): this;
   watermark(filePath: string): this;

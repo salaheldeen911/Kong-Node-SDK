@@ -50,6 +50,12 @@ export class PDFKongClientBuilder implements PDFKongClientInterface {
     return this;
   }
 
+  public image(filePath: string): this {
+    this.payload.mode = 'image';
+    this.filePath = filePath;
+    return this;
+  }
+
   public merge(filePaths: string[]): this {
     this.payload.mode = 'merge';
     this.files = filePaths;
@@ -268,8 +274,8 @@ export class PDFKongClientBuilder implements PDFKongClientInterface {
       throw new PDFKongError('You must specify a conversion source (e.g., url(), html(), office(), or markdown()) before sending the request.');
     }
 
-    const fileModes = ['office', 'merge', 'watermark', 'protect'];
-    if (fileModes.includes(this.payload.mode) && !this.filePath && this.files.length === 0) {
+    const fileModes = ['office', 'image', 'merge', 'watermark', 'protect'];
+    if (fileModes.includes(this.payload.mode) && !this.filePath && (!this.files || this.files.length === 0)) {
       throw new PDFKongError('File path(s) required for this conversion mode.');
     }
 
