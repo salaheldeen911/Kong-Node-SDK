@@ -197,6 +197,10 @@ export class PDFKongClientBuilder implements PDFKongClientInterface {
     return response.body;
   }
 
+  public async getAsBytes(): Promise<Buffer> {
+    return this.toBuffer();
+  }
+
   public async send(): Promise<Record<string, any>> {
     const response = await this.executeConversionRequest();
     return response.json();

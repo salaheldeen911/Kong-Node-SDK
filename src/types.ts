@@ -57,5 +57,6 @@ export interface PDFKongClientInterface {
 
   save(path: string): Promise<boolean>;
   toBuffer(): Promise<Buffer>;
+  getAsBytes(): Promise<Buffer>;
   send(): Promise<Record<string, any>>;
 }

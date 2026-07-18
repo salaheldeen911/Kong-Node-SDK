@@ -3,7 +3,8 @@ tests/
 tsconfig.json
 tsconfig.cjs.json
 tsconfig.esm.json
-jest.config.ts
+jest.config.*
+.mocharc.*
 scripts/
 .gitignore
 .github/

@@ -137,6 +137,10 @@ export class PDFKongFake implements PDFKongClientInterface {
     return Buffer.from('Faked PDF bytes');
   }
 
+  public async getAsBytes(): Promise<Buffer> {
+    return this.toBuffer();
+  }
+
   public async send(): Promise<Record<string, any>> {
     this.recordCurrentCall();
     return { status: 'success', message: 'Faked response' };

@@ -55,7 +55,7 @@ const htmlContent = '<h1>Hello, PDFKong!</h1><p>Generated from raw HTML.</p>';
 
 const pdfBuffer = await client.html(htmlContent)
   .margins('20px', '20px', '20px', '20px')
-  .toBuffer(); // Returns a Buffer, perfect for streaming or HTTP responses
+  .toBuffer(); // Returns a Buffer, perfect for streaming or HTTP responses. (You can also use .getAsBytes())
 ```
 
 ### 3. Convert Office Documents (Word, Excel, PPT) to PDF
